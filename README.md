@@ -435,7 +435,7 @@ man ./man_1_simple_shell
 
 ## <span id="authors">Authors</span>
 
-**Fabien CHAVONET**
+**Omar Caguazango**
 - GitHub: [@omar198017](https://github.com/omar198017)
 
 
