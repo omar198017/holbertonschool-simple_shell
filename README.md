@@ -358,23 +358,11 @@ Implement the builtin command `cd`:
 ## <span id="tech-stack">Tech stack</span>
 
 <p align="left">
-    <a href="https://en.wikipedia.org/wiki/C_(programming_language)" target="_blank">
-        <img src="https://img.shields.io/badge/C-a8b9cc?logo=&logoColor=black&style=for-the-badge" alt="C badge">
-    </a>
-
-    <a href="https://git-scm.com/" target="_blank">
-        <img src="https://img.shields.io/badge/GIT-f05032?logo=git&logoColor=white&style=for-the-badge" alt="Git badge">
-    </a>
-
-    <a href="https://github.com/" target="_blank">
-        <img src="https://img.shields.io/badge/GITHUB-181717?logo=github&logoColor=white&style=for-the-badge" alt="GitHub badge">
-    </a>
-
-    <a href="https://www.vim.org/" target="_blank">
-        <img src="https://img.shields.io/badge/VIM-019733?logo=vim&logoColor=white&style=for-the-badge" alt="VIM badge">
-    </a>
+    <img src="https://img.shields.io/badge/C-a8b9cc?logo=&logoColor=black&style=for-the-badge" alt="C badge">
+    <img src="https://img.shields.io/badge/GIT-f05032?logo=git&logoColor=white&style=for-the-badge" alt="Git badge">
+    <img src="https://img.shields.io/badge/GITHUB-181717?logo=github&logoColor=white&style=for-the-badge" alt="GitHub badge">
+    <img src="https://img.shields.io/badge/VIM-019733?logo=vim&logoColor=white&style=for-the-badge" alt="VIM badge">
 </p>
-
 
 ## <span id="files-description">Files description</span>
 
