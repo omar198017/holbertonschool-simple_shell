@@ -1,0 +1,71 @@
+flowchart TD
+    A["Start Shell Program|main(), signal()"] --> B{"Check if Interactive Mode|isatty()"}
+    B -- "Yes - isatty()" --> C["Display Prompt: ($)|printf(), fflush()"]
+    B -- "No - Pipe/Redirect" --> D["Read from stdin|getline(), read()"]
+    C --> E["Read Command Line|getline(), malloc()"]
+    D --> E
+    E --> F{"Input Valid?|strlen(), strcmp()"}
+    F -- No/EOF --> G["Exit Shell|free(), exit()"]
+    F -- Yes --> H["Parse Command Line|strlen(), strcpy()"]
+    H --> I["Tokenize Input|strtok(), malloc()"]
+    I --> J{"Check Command Type|strcmp(), strlen()"}
+    J -- "Built-in Command" --> K{"Which Built-in?|strcmp()"}
+    J -- External Command --> L["Find Command Path|access(), stat(), opendir(),|readdir(), closedir()"]
+    K -- exit --> M["Handle Exit Built-in|free(), exit()"]
+    K -- env --> N["Handle Environment Built-in|printf(), putchar()"]
+    K -- cd --> O["Handle Change Directory|chdir(), getcwd()"]
+    K -- pwd --> P["Handle Print Working Directory|getcwd(), printf()"]
+    M --> Q["Clean up and Exit|free(), exit()"]
+    N --> R["Print Environment Variables|printf(), fprintf()"]
+    O --> S{"Directory Change Success?|chdir() return check"}
+    P --> T["Print Current Directory|printf(), putchar()"]
+    S -- Yes --> U["Continue Shell Loop|free(), malloc()"]
+    S -- No --> V["Print Error|perror(), fprintf()"]
+    L --> W{"Command Found?|access(), stat()"}
+    W -- No --> X["Print Command Not Found Error|fprintf(), perror()"]
+    W -- Yes --> Y["Create Child Process|fork(), getpid()"]
+    Y --> Z{"Fork Success?|fork() return check"}
+    Z -- Parent Process --> AA["Wait for Child|wait(), waitpid(), wait3(), wait4()"]
+    Z -- Child Process --> BB["Execute Command|execve(), _exit()"]
+    Z -- Fork Failed --> CC["Print Fork Error|perror(), fprintf()"]
+    BB --> DD{"Execve Success?|execve() return check"}
+    DD -- No --> EE["Print Exec Error|perror(), _exit()"]
+    DD -- Yes --> FF["Command Executes|execve() replaces process"]
+    AA --> GG{"Child Exit Status|wait() status check"}
+    GG --> HH["Update Shell Status|global variable update"]
+    R --> U
+    T --> U
+    V --> U
+    X --> U
+    CC --> U
+    HH --> U
+    FF --> II["Child Process Ends|_exit()"]
+    II --> JJ["Return to Parent|wait() completes"]
+    U --> KK{"Interactive Mode?|isatty() check"}
+    KK -- Yes --> C
+    KK -- No --> D
+    LL["Signal Handler|signal(), kill()"] --> MM{"Signal Type|signal number check"}
+    MM -- SIGINT Ctrl+C --> NN["Handle Interrupt|printf(), fflush()"]
+    MM -- SIGQUIT --> OO["Handle Quit|printf(), exit()"]
+    NN --> U
+    OO --> U
+    PP["Memory Operations|malloc(), free()"] --> QQ["Allocate Memory|malloc(), calloc()"]
+    QQ --> RR["Use Memory|strcpy(), strcat(), memcpy()"]
+    RR --> SS["Free Memory|free()"]
+    TT["File Operations|open(), close()"] --> UU["Open File|open(), creat()"]
+    UU --> VV["Read/Write|read(), write(), lseek()"]
+    VV --> WW["Close File|close()"]
+    XX["Directory Operations|opendir(), closedir()"] --> YY["Open Directory|opendir()"]
+    YY --> ZZ["Read Directory|readdir(), rewinddir()"]
+    ZZ --> AAA["Close Directory|closedir()"]
+    BBB["Error Conditions|perror(), fprintf()"] --> CCC["Check Access|access(), stat()"]
+    CCC --> DDD["Get File Stats|stat(), lstat(), fstat()"]
+    DDD --> EEE["Print Error|perror(), fprintf(), strerror()"]
+    FFF["String Processing|string.h functions"] --> GGG["String Functions|strlen(), strcpy(), strcat(),|strcmp(), strchr(), strstr()"]
+    GGG --> HHH["String Manipulation|strtok(), strdup(), strncpy(),|strncmp(), memset(), memcpy()"]
+    style A fill:#e1f5fe
+    style G fill:#ffebee
+    style Q fill:#ffebee
+    style U fill:#e8f5e8
+    style Y fill:#f3e5f5
+    style BB fill:#fff3e0
